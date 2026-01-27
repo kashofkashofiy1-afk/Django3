@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 85vh;">
+    <div class="col-md-5 col-lg-4">
+        <div class="card shadow-lg border-0" style="border-radius: 25px;">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                        <i class="fas fa-sign-in-alt fa-2x text-primary"></i>
+                    </div>
+                    <h2 class="fw-bold">Xush kelibsiz</h2>
+                    <p class="text-muted small">Tizimga kirish uchun ma'lumotlarni kiriting</p>
+                </div>
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-danger d-flex align-items-center mb-3" role="alert" style="border-radius: 12px; font-size: 0.85rem;">
+                            <i class="fas fa-exclamation-circle me-2"></i>
+                            <div>{{ message }}</div>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small">Foydalanuvchi nomi</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0 text-muted"><i class="fas fa-user"></i></span>
+                            <input type="text" name="username" class="form-control bg-light border-start-0" required placeholder="username">
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold small">Parol</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0 text-muted"><i class="fas fa-lock"></i></span>
+                            <input type="password" name="password" class="form-control bg-light border-start-0" required placeholder="********">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-bold shadow-sm mb-3" style="border-radius: 12px;">
+                        Kirish
+                    </button>
+                </form>
+
+                <div class="text-center border-top pt-3">
+                    <p class="mb-0 text-muted small">Akkauntingiz yo'qmi?
+                        <a href="{% url 'signup' %}" class="text-primary fw-bold text-decoration-none">Ro'yxatdan o'ting</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

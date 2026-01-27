@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Talaba Ma'lumotlari</h4>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4 text-center border-end">
+                    {% if student.image %}
+                        <img src="{{ student.image.url }}" class="img-fluid rounded mb-3" style="max-height: 250px; width: auto;" alt="Student Image">
+                    {% else %}
+                        <img src="https://via.placeholder.com/200" class="img-fluid rounded mb-3" alt="No Image">
+                    {% endif %}
+                    <h4 class="mt-2">{{ student.full_name }}</h4>
+                    <p class="text-muted">{{ student.group.name }}</p>
+                    <span class="badge {% if student.status == 'Faol' %}bg-success{% else %}bg-danger{% endif %} fs-6">
+                        {{ student.status }}
+                    </span>
+                </div>
+                <div class="col-md-8">
+                    <table class="table table-bordered">
+                        <tr>
+                            <th class="bg-light" style="width: 30%;">Telefon raqam</th>
+                            <td>{{ student.phone }}</td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light">Tug'ilgan sana</th>
+                            <td>{{ student.birth_date }}</td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light">Passport ma'lumotlari</th>
+                            <td>{{ student.passport }}</td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light">Jinsi</th>
+                            <td>{{ student.gender }}</td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light">Qo'shilgan sana</th>
+                            <td>{{ student.created_at|default:"-" }}</td> </tr>
+                    </table>
+                    <div class="mt-4 text-end">
+                        <a href="{% url 'index' %}" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Orqaga</a>
+                        <a href="{% url 'student_update' student.pk %}" class="btn btn-warning text-white"><i class="fas fa-edit"></i> Tahrirlash</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
